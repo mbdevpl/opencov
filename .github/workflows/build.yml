@@ -1,0 +1,14 @@
+name: build
+
+on:
+  push:
+
+jobs:
+  build-docker:
+    name: docker
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t ghcr.io/${{ github.repository }}:latest .
